@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="12.342" height="11.975" viewBox="0 0 12.342 11.975" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <g transform="matrix(0.999 -0.052 0.052 0.999 0 0.616)">
+      <path d="M1.65313 4.76837e-07L3.30626 3.30626L0 3.30626L1.65313 4.76837e-07Z" fill="#757575" fill-rule="evenodd" transform="matrix(-0.766 -0.643 0.643 -0.766 2.533 11.375)" />
+      <path d="M9.53674e-07 0.51323L2.09953 2.84499C2.48815 2.55791 2.74018 2.09653 2.74018 1.57629C2.74018 0.705729 2.03445 0 1.16389 0C0.702956 1.19209e-07 0.288234 0.197838 9.53674e-07 0.51323Z" fill="#757575" fill-rule="evenodd" transform="matrix(0.993 0.122 -0.122 0.993 9.043 0)" />
+      <line x1="0" y1="5.8" x2="6.187" y2="0" fill="none" stroke-width="1" stroke="#757575" stroke-linecap="round" transform="translate(2.565 1.217)" />
+      <line x1="0" y1="5.14" x2="5.76" y2="0" fill="none" stroke-width="1" stroke="#757575" stroke-linecap="round" transform="translate(4.315 3.308)" />
+    </g>
+  </g>
+</svg>

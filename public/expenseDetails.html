@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G budget</title>
+  <link rel="stylesheet" href="./static/css/style.css" />
+</head>
+
+<body>
+  <main class="expense-container">
+    <section class="header">
+      <img src="./static/logo/Logo.svg" alt="G Budget Logo" />
+      <div class="sub-header">
+        <a href="./Dashboard.html">
+          <svg width="25.766" height="20.43" viewBox="0 0 25.766 20.43" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke-width="2" stroke="currentColor" transform="translate(2.236 6.291)">
+              <path d="M12.0451 -5.39294L0 0.516006L11.9542 6.60671" />
+              <path
+                d="M22.5 13.139C22.5 13.139 22.8501 7.24886 19 4.01601C15.6614 1.21262 14.684 0.968663 12.2401 0.608707L12.2401 0.608707L0 0.516006" />
+            </g>
+          </svg>
+        </a>
+        <p class="add-expense-head" id="add-transaction-head">Add expense</p>
+        <p style="width: 26px"></p>
+      </div>
+
+
+    </section>
+
+    <!-- 3-Row Main Information Board Layout -->
+    <section class="transaction-container">
+      <form id="login-form" class="auth-form">
+        <input type="number" class="transaction-input" id="expense-amount" placeholder="Amount" required />
+        <input type="text" class="transaction-input" id="expense-source" placeholder="Paid to" required />
+        <div class="date-time">
+          <input type="date" class="transaction-input" id="expense-date" required />
+          <input type="time" class="transaction-input" id="expense-time" required />
+        </div>
+
+        <button type="submit" class="btn login-btn primary-btn" id="save-expense">
+          Save expense
+        </button>
+      </form>
+
+      <!-- Giant Interactive Card Component: Income -->
+      <div class="dash-row row-expenses" id="card-expenses">
+        <span class="row-label">Expenses</span>
+        <div class="row-value-group">
+          <span class="row-expense-amount">$0.00</span>
+          <div class="row-icon-next"></div>
+        </div>
+      </div>
+
+      <div class="transaction-details" id="recent-activity-container">
+        <p class="add-expense-head" id="add-espense-head">Recent activity</p>
+      </div>
+    </section>
+  </main>
+  <!-- Custom Edit / Delete Overlay Modal -->
+  <div class="edit-overlay hidden" id="edit-overlay">
+    <div class="edit-modal-card">
+      <button class="modal-btn edit-action-btn" id="btn-modal-edit">
+        ✎ Edit transaction
+      </button>
+      <button class="modal-btn delete-action-btn" id="btn-modal-delete">
+        🗑 Delete transaction
+      </button>
+    </div>
+    <button class="modal-cancel-btn" id="btn-modal-cancel">
+      ⊗ Cancel
+    </button>
+  </div>
+
+  <script type="module" src="/static/app.js"></script>
+  <!-- <script type="module" src="/static/js/appLogic.js"></script> -->
+</body>
+
+</html>

@@ -1,0 +1,559 @@
+/* ==========================================================================
+   G BUDGET - GLOBAL DESIGN SYSTEM VARIABLES
+   ========================================================================== */
+
+:root {
+  /* --- Brand Color Palette --- */
+  --primary-btn: #34ada7; /* Your signature branding color */
+  --secondary-btn: #99f2ee; /* Secondary accent for onboarding hooks */
+  --expenses-red: #c23234; /* High-visibility warning color for cash out */
+  --hero-dark-navy: #1e293b; /* Slate charcoal for Money Left card & dark text */
+
+  /* --- Neutral Canvas Shades --- */
+  --bg-off-white: #f8fafc; /* Soft background canvas to minimize eye strain */
+  --card-pure-white: #ffffff; /* Solid white for inputs, list items, and modal boxes */
+  --text-primary: #1a1a1a; /* Sharp dark charcoal for main labels and headers */
+  --text-secondary: #64748b; /* Soft muted gray for timestamps and subtitles */
+  --border-gray: #a8b3c1; /* Crisp 1px outline for input component states */
+
+  /* --- Ambient Drop Shadows --- */
+  --shadow-vignette: 0 16px 32px rgba(28, 25, 23, 0.08); /* Clean soft lift for your logo badge */
+  --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.15); /* Heavy focus depth shadow for overlay cards */
+
+  /* --- Interactive Component Heights --- */
+  --height-input: 48px; /* Tap-friendly index standard matching Facebook */
+  --height-button: 52px; /* Extra tactile importance sizing for core submissions */
+  --height-summary-card: 80px; /* Massive target container height for dashboard blocks */
+
+  /* --- Layout Spacing Metrics (8-Point Grid) --- */
+  --gap-xs: 4px; /* Label-to-subtitle vertical spacing */
+  --gap-sm: 12px; /* Sleek, compact input component row gaps */
+  --gap-md: 16px; /* Golden grid standard padding & card gaps */
+  --gap-lg: 24px; /* Structural section gaps before action elements */
+  --gap-xl: 32px; /* Safe header baseline buffer padding */
+
+  /* --- Smooth Shape Rounding --- */
+  --radius-input: 12px; /* Uniform input box curve formula */
+  --radius-card: 16px; /* Friendly, clean rounded summary card block radius */
+  --radius-logo: 24px; /* Beautiful accent curvature matching your badge icon */
+}
+
+/* --- Essential Base Global Reset --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Protects your padding and width math from breaking */
+}
+
+body {
+  font-family:
+    "Roboto", sans-serif; /* Anchors entire ecosystem to your system font choice */
+  background-color: var(--bg-off-white);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  padding: 0 20px;
+  margin: 0 auto;
+  width: 100%;
+}
+.header,
+.login_page {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  padding: 0 var(--gap-md);
+}
+.header {
+  text-align: center;
+  padding-top: var(--gap-xl);
+  margin-top: 80px;
+}
+.sub-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 50px;
+}
+.sub-header a {
+  color: #808080;
+  display: inline-flex;
+  align-items: center;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.sub-header a:hover {
+  color: var(--primary-btn);
+  transform: translate(-3px);
+}
+
+h1 {
+  color: var(--primary-btn);
+  font-size: 1.25rem;
+  letter-spacing: 1.9px;
+  font-weight: bold;
+  margin: 69px 0 78px 0;
+}
+
+.login_input {
+  width: 350px;
+  height: 48px;
+  border: 1px solid var(--border-gray);
+  border-radius: 15px;
+  padding-left: 16px;
+  margin-top: 16px;
+}
+#username,
+::placeholder {
+  font-size: 1rem;
+}
+
+.password-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.toggle-password {
+  position: absolute;
+  right: 22px;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  top: 50%;
+  transition: scale 0.2s ease-in-out;
+}
+.toggle-password:hover {
+  scale: calc(1.3);
+}
+.create-account-btn {
+  margin-top: 16px;
+}
+.btn {
+  margin-top: 16px;
+  width: 350px;
+  height: 40px;
+  border: none;
+  border-radius: 20px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background-color: var(--primary-btn);
+  color: white;
+}
+.secondary-btn {
+  background-color: var(--secondary-btn);
+}
+.form-navigation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.forgot-password {
+  color: #0f0f0f;
+  margin: 20px 0 104px 0;
+  text-decoration: none;
+}
+.have-account {
+  margin: 106px 0 16px 0;
+}
+
+/* Container Layout */
+.app-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header Adjustments */
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.great-user {
+  color: #00a896; /* Using your signature dynamic teal color */
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin: 57px 0 24px 0;
+}
+
+.dashboard-time {
+  color: #888888;
+  font-size: 1rem;
+  margin: 24px 0 43px 0;
+}
+
+/* Horizontal Row Architecture */
+.dashboard-rows {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+/* 3. Base Card Element: Fluid width on PC, locked safely to 80px high */
+.dash-row {
+  width: 350px; /* Fluid width so it can expand smoothly on larger screens */
+  height: 80px; /* Fixed height as requested */
+  border-radius: 15px; /* Matches login input curvature precisely */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 28px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  color: #ffffff;
+  user-select: none;
+}
+#card-income,
+#card-expenses {
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    filter 0.15s ease;
+}
+#card-income:active,
+#card-expenses:active {
+  transform: scale(0.98); /* Tactile press contraction */
+  filter: brightness(0.92); /* Subtle lighting drop indicator */
+}
+
+/* Visual Palette matching your mock exactly */
+.row-income {
+  background-color: var(--primary-btn); /* Clean Teal */
+}
+
+.row-expenses {
+  background-color: var(--expenses-red); /* Clear Red */
+}
+
+.row-balance {
+  background-color: var(--hero-dark-navy); /* Dark Navy/Slate Balance Section */
+}
+
+/* Content Elements Inside Rows */
+.row-label {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.row-value-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row-amount {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.row-income-amount,
+.row-expense-amount {
+  font-size: 1.6rem; /* Shrunk down from 1.4rem for compact look */
+  font-weight: 600;
+}
+.row-icon-next img {
+  filter: invert(100%);
+  width: 26px;
+}
+.row-amount-left {
+  margin-right: 20px;
+  font-size: 1.7rem;
+  font-weight: bolder;
+}
+
+/* Minimalist Circular Arrow Action Icon Button */
+/* Minimalist Circular Arrow Action Icon Button */
+.row-action-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.row-action-btn:hover {
+  opacity: 1;
+}
+
+/* Flat Bottom Pill Action Button matching Login Style */
+.btn-logout {
+  width: 90%;
+  max-width: 600px;
+  min-width: 350px;
+  height: 40px;
+  border: none;
+  background-color: var(--primary-btn);
+  color: white;
+  border-radius: 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 32px auto 0 auto; /* 🎯 Centers the block perfectly */
+  transition:
+    transform 0.1s ease,
+    filter 0.15s ease;
+}
+
+.btn-logout:active {
+  transform: scale(0.98); /* Tactile press contraction */
+  filter: brightness(0.92); /* Subtle lighting drop indicator */
+}
+
+/* Transacions details*/
+.income-container {
+  width: 390px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+.add-expense-head {
+  margin: 32px 0 16px 0;
+}
+.transaction-container {
+  text-align: center;
+}
+.date-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+#income-date,
+#income-time {
+  color: var(--text-secondary);
+  width: 165px;
+  padding-right: 20px;
+}
+.transaction-input {
+  width: 350px;
+  height: 48px;
+  border: 1px solid var(--border-gray);
+  border-radius: 15px;
+  padding: 0 16px;
+  margin-top: 16px;
+}
+#save-income {
+  margin: 16px 0;
+  transition:
+    transform 0.1s ease,
+    filter 0.15s ease;
+}
+#save-income:active {
+  transform: scale(0.98); /* Tactile press contraction */
+  filter: brightness(0.92); /* Subtle lighting drop indicator */
+}
+#recent-activity-container {
+  padding-bottom: 200px;
+}
+
+.transaction-card {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* 🎯 FIX 1: Forces the box structure itself to pull inward by 20px from both walls */
+  width: calc(100% - 55px);
+  margin: 0 auto; /* Centers the constrained box perfectly inside your viewport */
+  /* 🎯 FIX 2: Tightens internal space back down so elements display comfortably */
+  padding: 12px 0 16px 10px; /* Vertical breathing room, zero side distortion */
+  border-bottom: 1px solid var(--border-gray);
+  border-radius: 15px;
+  box-sizing: border-box;
+}
+.transaction-card:hover {
+  background-color: rgb(249, 249, 246);
+}
+.transaction-card:active {
+  background-color: rgb(236, 236, 235);
+}
+
+.transaction-source {
+  margin-bottom: 7px;
+}
+.transaction-date,
+.transaction-time {
+  color: var(--text-secondary);
+}
+.edit-icon {
+  margin: 0 10px;
+}
+/* expenses transactions*/
+.expense-container {
+  width: 390px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+#expense-date,
+#expense-time {
+  width: 165px;
+  padding-right: 20px;
+}
+#save-expense {
+  margin: 16px 0;
+  background-color: var(--expenses-red);
+  transition:
+    transform 0.1s ease,
+    filter 0.15s ease;
+}
+
+/* ========================================== */
+/* TRANSACTION EDIT/DELETE ACTION OVERLAY     */
+/* ========================================== */
+
+/* Fixed backdrop covering the entire screen layout view */
+.overlay-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4); /* Dims your G Budget UI background */
+  z-index: 9999; /* Forces overlay layout to stay on top */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  display: none;
+}
+
+/* Centered window holding the action buttons */
+.overlay-card {
+  background-color: #f2f2f2; /* Off-white card canvas frame matching your design */
+  padding: 30px 24px 20px 24px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 350px; /* Aligns with your main input fields width layout */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 14px; /* Clean spacing framework between buttons */
+  text-align: center;
+  align-items: center;
+}
+
+/* Action Pill Buttons (Teal & Red) */
+.overlay-card .btn {
+  border: none;
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 50px; /* Perfect rounded pill shape framework */
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #ffffff;
+  transition:
+    transform 0.1s ease,
+    filter 0.15s ease;
+}
+
+/* Specific Pill Color Overrides */
+.btn-edit {
+  background-color: #00c49f; /* Bright teal color asset matching design */
+}
+
+.btn-delete {
+  background-color: #ff1a3b; /* Red color asset matching design */
+}
+
+/* Tactile press contraction rules for overlay button clicks */
+.overlay-card .btn:active {
+  transform: scale(0.98);
+  filter: brightness(0.92);
+}
+
+/* Dismiss Menu Text Link Layout */
+.btn-cancel {
+  background: none;
+  border: none;
+  color: #555555;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 8px;
+  text-decoration: none;
+}
+
+.btn-cancel:hover {
+  text-decoration: underline;
+}
+
+.edit-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.edit-overlay.hidden {
+  display: none;
+}
+
+.edit-modal-card {
+  background: #f8fafc;
+  width: 100%;
+  max-width: 340px;
+  padding: 28px 20px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+}
+
+.modal-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.edit-action-btn {
+  background-color: #10b981; /* Your green accent */
+}
+
+.delete-action-btn {
+  background-color: #ef4444; /* Your red accent */
+}
+
+.modal-cancel-btn {
+  background-color: #1e293b;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}

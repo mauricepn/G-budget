@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G budget</title>
+  <link rel="stylesheet" href="./static/css/style.css" />
+</head>
+
+<body>
+  <section class="header">
+    <img src="./static/logo/Logo.svg" alt="G Budget Logo" />
+    <h1>CREATE A FREE ACCOUNT</h1>
+  </section>
+  <main class="login_page">
+    <form id="register-form" class="auth-form">
+      <input type="text" class="login_input" id="reg-name" placeholder="Name. ex: Alex" required />
+      <input type="text" class="login_input" id="reg-email" placeholder="Email" required />
+      <div class="password-container">
+        <input type="password" class="login_input" id="reg-password" placeholder="Password" required />
+        <img class="toggle-password" src="static/icons/eye-open.svg" alt="Toggle View" />
+      </div>
+      <div class="password-container">
+        <input type="password" class="login_input" id="reg-confirm-password" placeholder="Confirm password" required />
+        <img class="toggle-password" src="static/icons/eye-open.svg" alt="Toggle View" />
+      </div>
+
+      <button type="submit" class="btn create-account-btn primary-btn">
+        Create account
+      </button>
+    </form>
+    <div class="form-navigation">
+      <p class="have-account">Already have an account?</p>
+      <a href="index.html"><button class="btn login-back secondary-btn">Log in</button></a>
+    </div>
+  </main>
+  <script type="module" src="./static//js/SignUp.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G budget</title>
+  <link rel="stylesheet" href="./static/css/style.css" />
+</head>
+
+<body>
+  <section class="header">
+    <img src="./static/logo/Logo.svg" alt="G Budget Logo" />
+    <h1>TRACK EVERY DOLLAR</h1>
+  </section>
+  <main class="login_page">
+    <form id="login-form" class="auth-form">
+      <input type="email" class="login_input" id="username" placeholder="Email" maxlength="30" required />
+      <div class="password-container">
+        <input type="password" class="login_input" id="password" placeholder="Password" required />
+        <img class="toggle-password" src="static/icons/eye-open.svg" alt="Toggle View" />
+      </div>
+
+      <button type="submit" class="btn login-btn primary-btn">Log in</button>
+    </form>
+    <div class="form-navigation">
+      <a href="#" class="forgot-password">Forgot password?</a>
+      <a href="createAccount.html"><button class="btn create-account secondary-btn">
+          Create new account
+        </button></a>
+    </div>
+  </main>
+  <script type="module" src="/static/js/login.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G budget</title>
+  <link rel="stylesheet" href="./static/css/style.css" />
+</head>
+
+<body>
+  <main class="app-container">
+    <section class="header">
+      <img src="./static/logo/Logo.svg" alt="G Budget Logo" />
+      <p class="great-user">Good afternoon <b>Alex</b></p>
+      <p class="dashboard-date" id="current-date">Thursday 08/24/2026</p>
+      <p class="dashboard-time" id="current-time">2:00 AM</p>
+    </section>
+
+    <!-- 3-Row Main Information Board Layout -->
+    <section class="dashboard-rows">
+      <!-- Giant Interactive Card Component: Income -->
+      <a href="IncomeDetails.html" style="display: flex; text-decoration: none;">
+        <div class="dash-row row-income" id="card-income">
+          <span class="row-label">Income</span>
+          <div class="row-value-group">
+            <span class="row-amount row-income-amount">$0.00</span>
+            <div class="row-icon-next">
+              <img src="./static/icons/next icon.svg" alt="icon next" />
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Giant Interactive Card Component: Expenses -->
+      <a href="expenseDetails.html" style="display: flex; text-decoration: none;">
+        <div class="dash-row row-expenses" id="card-expenses">
+          <span class="row-label">Expenses</span>
+          <div class="row-value-group">
+            <span class="row-amount row-expense-amount">$0.00</span>
+            <div class="row-icon-next">
+              <img src="./static/icons/next icon.svg" alt="icon next" />
+            </div>
+          </div>
+        </div>
+      </a>
+
+
+      <!-- Purely Informational Display Component: Money Left (No pointer styling, no interaction) -->
+      <div class="dash-row row-balance">
+        <span class="row-label">Money left</span>
+        <div class="row-value-group">
+          <span class="row-amount row-amount-left">$0.00</span>
+          <div class="row-icon-next"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Action -->
+
+    <button class="btn-logout">Log out</button>
+  </main>
+
+  <script type="module" src="./static/app.js"></script>
+  <!-- <script type="module" src="/static/js/appLogic.js"></script> -->
+</body>
+
+</html>

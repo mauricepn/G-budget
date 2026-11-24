@@ -1,0 +1,19 @@
+1. DOM SELECTORS
+2. DATA INVENTORY & LOCAL STORAGE
+3. MATH FUNCTIONS
+4. UI FUNCTIONS
+5. LOGIC
+6. EVENT LISTENERS
+7. NAVIGATION LISTENER
+
+
+public/
+└── static/
+    ├── js/
+    │   ├── selectors.js       (1. DOM Selectors)
+    │   ├── storage.js         (2. Data & Local Storage)
+    │   ├── mathUtils.js       (3. Math Functions)
+    │   ├── ui.js              (4. UI Functions)
+    │   ├── appLogic.js        (5. Core Logic)
+    │   └── navigation.js      (7. Navigation Listener)
+    └── app.js                 (6. Main Entry Point & Event Listeners)
