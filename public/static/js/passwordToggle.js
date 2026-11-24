@@ -3,7 +3,7 @@
 // ============================================================================
 // PURPOSE:
 // Finds every ".toggle-password" eye icon on the active page (works on both
-// index.html and createAccount.html, including Confirm Password), toggles its
+// index and createAccount, including Confirm Password), toggles its
 // matching input between hidden ("password") and visible ("text"), and swaps
 // the icon image between eye-open.svg and eye-closed.svg.
 // ============================================================================

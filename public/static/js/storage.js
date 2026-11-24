@@ -97,7 +97,7 @@ export const deleteTransaction = async (id) => {
 
     // 2. Send an HTTP DELETE request to the dynamic route /transactions/:id.
     //    Using template literals (`...`), we inject the exact MongoDB _id into the URL.
-    const response = await fetch(`/transactions$${id}`, {
+    const response = await fetch(`/transactions/${id}`, {
       method: "DELETE",
       headers: {
         // Attach the JWT in the standard "Bearer <token>" format expected by auth.js

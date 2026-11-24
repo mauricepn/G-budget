@@ -19,7 +19,10 @@ const publicDir = path.join(__dirname, "../public");
 //       .send("Website is under maintenance, please come back later!");
 //   }
 // });
-app.use(express.static(publicDir));
+// the extension will remove htm extensio at the end of pages(ex: login.html will show as just/login)
+app.use(
+  express.static(publicDir, { extensions: ["html"], index: "login.html" }),
+);
 app.use(express.json());
 app.use(userRouter);
 app.use(transactionRouter);

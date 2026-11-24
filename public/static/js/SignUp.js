@@ -9,7 +9,7 @@ const { registerForm, regName, regEmail, regPassword, regConfirmPassword } =
 // call password eye toggle immediately
 initPasswordToggles();
 
-// Guard check: only attach the listener if we are on createAccount.html
+// Guard check: only attach the listener if we are on createAccount
 
 if (registerForm) {
   registerForm.addEventListener("submit", async (e) => {
@@ -61,9 +61,9 @@ if (registerForm) {
         localStorage.setItem("user", JSON.stringify(data.user));
       }
 
-      // 9. Notify the user and redirect to the login page (or Dashboard.html)
+      // 9. Notify the user and redirect to the login page (or Dashboard)
       alert(data.message || "Account created succesfuly!");
-      window.location.href = "/index.html";
+      window.location.href = "/login";
     } catch (e) {
       // Log exact error message for easy debugging in DevTools
       console.log(e.message);

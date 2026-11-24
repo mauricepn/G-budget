@@ -2,8 +2,8 @@
 // PUBLIC/STATIC/APP.JS — COMPLETE TRANSACTION & AUTH CONTROLLER (PART 1 OF 3)
 // ============================================================================
 // PURPOSE OF THIS FILE:
-// Acts as the central controller for Dashboard.html, IncomeDetails.html, and
-// expenseDetails.html. It connects user clicks (Save, Edit, Delete, Logout)
+// Acts as the central controller for Dashboard, IncomeDetails, and
+// expenseDetails. It connects user clicks (Save, Edit, Delete, Logout)
 // to your backend API (storage.js), math calculations (mathUtils.js), and
 // screen updates (ui.js).
 // ============================================================================
@@ -32,7 +32,7 @@ import {
 
 // Destructure every DOM element we need from selectors.js.
 // Note: If an element does not exist on the current HTML page (for example,
-// incomeAmount does not exist on Dashboard.html), its variable simply holds null.
+// incomeAmount does not exist on Dashboard), its variable simply holds null.
 const {
   btnLogout,
   incomeAmount,
@@ -55,25 +55,25 @@ const {
 // ============================================================================
 // SECTION 1: ROUTE GUARD — PROTECT PAGES FROM UNAUTHENTICATED VISITORS
 // ============================================================================
-// Read the JWT token saved during login (index.html).
+// Read the JWT token saved during login (index).
 const token = localStorage.getItem("token");
 
 // If no token exists in localStorage, immediately bounce the user back to login
 // before any page data or API calls can run.
 if (!token) {
-  window.location.href = "/index.html";
+  window.location.href = "/login";
 }
 
 // ============================================================================
 // SECTION 1: ROUTE GUARD & BACK-BUTTON PROTECTION (DEFEATS BROWSER CACHE)
 // ============================================================================
 // Helper that checks if a valid JWT token exists in localStorage.
-// Uses location.replace() instead of location.href so Dashboard.html is
+// Uses location.replace() instead of location.href so Dashboard is
 // overwritten in browser history and cannot be reached via the Back button.
 const verifyAuth = () => {
   const currentToken = localStorage.getItem("token");
   if (!currentToken) {
-    window.location.replace("/index.html");
+    window.location.replace("/login");
   }
 };
 
@@ -115,7 +115,7 @@ if (btnLogout) {
       localStorage.removeItem("user");
 
       // 3. Replace current page in browser history so Back button cannot return here
-      window.location.replace("/index.html");
+      window.location.replace("/login");
     } catch (e) {
       console.log(e.message);
       alert("Network error while logging out.");
@@ -381,20 +381,18 @@ if (btnModalEdit) {
     toggleEditModal(false);
 
     // Check if the input form exists on the current page:
-    // - On Dashboard.html, there is no input form, so we save the ID in
-    //   sessionStorage and redirect to IncomeDetails.html or expenseDetails.html,
+    // - On Dashboard, there is no input form, so we save the ID in
+    //   sessionStorage and redirect to IncomeDetails or expenseDetails,
     //   where init() will automatically load it into the form!
     const { amountInput } = getFormElements(currentTx.type);
     if (!amountInput) {
       sessionStorage.setItem("pendingEditId", currentTx._id);
       window.location.href =
-        currentTx.type === "income"
-          ? "/IncomeDetails.html"
-          : "/expenseDetails.html";
+        currentTx.type === "income" ? "/IncomeDetails" : "/expenseDetails";
       return;
     }
 
-    // - On IncomeDetails.html or expenseDetails.html, pre-fill the form right here
+    // - On IncomeDetails or expenseDetails, pre-fill the form right here
     populateFormForEdit(currentTx);
     selectedTransactionId = null;
   });
@@ -453,8 +451,8 @@ if (editOverlay) {
 // ============================================================================
 // SECTION 8: INITIALIZE ON PAGE LOAD (FETCHES SAVED TRANSACTIONS FROM MONGODB)
 // ============================================================================
-// Runs automatically every time Dashboard.html, IncomeDetails.html, or
-// expenseDetails.html opens or refreshes so saved data is always displayed.
+// Runs automatically every time Dashboard, IncomeDetails, or
+// expenseDetails opens or refreshes so saved data is always displayed.
 const init = async () => {
   // 1. Fetch all saved transactions for the logged-in user from GET /transactions
   transactions = await fetchTransactions();
@@ -466,7 +464,7 @@ const init = async () => {
   // dynamically greet user by their name, change date and time
   initHeaderGreetingAndClock();
 
-  // 3. Check if the user clicked "Edit transaction" on Dashboard.html and was
+  // 3. Check if the user clicked "Edit transaction" on Dashboard and was
   //    redirected here—if so, load that transaction straight into the form!
   const pendingEditId = sessionStorage.getItem("pendingEditId");
   if (pendingEditId) {

@@ -1,7 +1,7 @@
 export const domSelectors = {
-  // Auth forms & inputs (index.html & createAccount.html)
+  // Auth forms & inputs (index & createAccount)
   loginForm: document.querySelector("#login-form"),
-  loginEmail: document.querySelector("#username"), // Note: ID in index.html is "username"
+  loginEmail: document.querySelector("#username"), // Note: ID in index is "username"
   loginPassword: document.querySelector("#password"),
   btnLogout: document.querySelector(".btn-logout"),
 
@@ -47,7 +47,7 @@ export const domSelectors = {
   btnModalDelete: document.querySelector("#btn-modal-delete"),
   btnModalCancel: document.querySelector("#btn-modal-cancel"),
 
-  // Dashboard header greeting, date, and live clock (Dashboard.html lines 15-17)
+  // Dashboard header greeting, date, and live clock (Dashboard lines 15-17)
   greetingText: document.querySelector(".great-user"),
   currentDateText: document.querySelector("#current-date"),
   currentTimeText: document.querySelector("#current-time"),

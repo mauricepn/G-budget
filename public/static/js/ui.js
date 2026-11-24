@@ -34,7 +34,7 @@ export const formatAmount = (amount) => {
 // 2. RENDER SUMMARY TOTALS (Dashboard, IncomeDetails & expenseDetails)
 // ============================================================================
 export const renderSummaryTotals = ({ totalIncome, totalExpense, balance }) => {
-  // Dashboard.html top summary cards
+  // Dashboard top summary cards
   if (rowTotalIncome) {
     rowTotalIncome.textContent = `$${formatAmount(totalIncome)}`;
   }
@@ -45,12 +45,12 @@ export const renderSummaryTotals = ({ totalIncome, totalExpense, balance }) => {
     amountLeft.textContent = `$${formatAmount(balance)}`;
   }
 
-  // IncomeDetails.html top total card (only runs when on IncomeDetails.html)
+  // IncomeDetails top total card (only runs when on IncomeDetails)
   if (incomeContainer && incomeTotal) {
     incomeTotal.textContent = `$${formatAmount(totalIncome)}`;
   }
 
-  // expenseDetails.html top total card (only runs when on expenseDetails.html)
+  // expenseDetails top total card (only runs when on expenseDetails)
   if (expenseContainer && expenseTotal) {
     expenseTotal.textContent = `$${formatAmount(totalExpense)}`;
   }
@@ -101,13 +101,13 @@ export const renderAllTransactions = (transactions) => {
 
   transactions.forEach((trans) => {
     if (incomeContainer && trans.type === "income") {
-      // On IncomeDetails.html -> render only income cards into #recent-activity-container
+      // On IncomeDetails -> render only income cards into #recent-activity-container
       renderUi(trans);
     } else if (expenseContainer && trans.type === "expense") {
-      // On expenseDetails.html -> render only expense cards into #recent-activity-container
+      // On expenseDetails -> render only expense cards into #recent-activity-container
       renderUi(trans);
     } else if (cardTransaction && !incomeContainer && !expenseContainer) {
-      // On Dashboard.html -> render both income and expense cards into #recent-activity-container
+      // On Dashboard -> render both income and expense cards into #recent-activity-container
       renderUi(trans);
     }
   });
@@ -135,7 +135,7 @@ export const toggleEditModal = (isOpen) => {
 // const { ..., greetingText, currentDateText, currentTimeText } = domSelectors;
 
 // ============================================================================
-// 6. DYNAMIC USER GREETING & LIVE DATE / CLOCK (Dashboard.html)
+// 6. DYNAMIC USER GREETING & LIVE DATE / CLOCK (Dashboard)
 // ============================================================================
 export const initHeaderGreetingAndClock = () => {
   // 1. Read the logged-in user object saved in localStorage during login/signup
@@ -160,7 +160,7 @@ export const initHeaderGreetingAndClock = () => {
       timeOfDay = "Good afternoon";
     }
 
-    // Preserve your <b> tag styling around the user's name (Dashboard.html line 15)
+    // Preserve your <b> tag styling around the user's name (Dashboard line 15)
     if (greetingText) {
       greetingText.innerHTML = `${timeOfDay} <b>${firstName}</b>`;
     }
