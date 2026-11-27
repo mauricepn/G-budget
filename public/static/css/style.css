@@ -331,20 +331,6 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 20px;
-}
-
-#income-date,
-#income-time {
-  color: var(--text-secondary);
-  width: 165px;
-  padding-right: 20px;
-}
-.transaction-input {
-  width: 350px;
-  height: 48px;
-  border: 1px solid var(--border-gray);
-  border-radius: 15px;
-  padding: 0 16px;
   margin-top: 16px;
 }
 .input-wrapper {
@@ -371,18 +357,40 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   height: 100%;
   cursor: pointer;
 }
+
+#income-date,
+#income-time {
+  color: var(--text-secondary);
+  width: 165px;
+  padding-right: 20px;
+}
+#expense-date,
+#expense-time,
+#income-date,
+#income-time {
+  color: var(--text-secondary);
+  width: 165px;
+  padding-left: 16px; /* Aligns text with "Amount" and "Paid to" above */
+  padding-right: 40px; /* Keeps text from overlapping your custom icon */
+  font-size: 15px; /* Matches your other input font size */
+  text-align: left;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.transaction-input {
+  width: 350px;
+  height: 48px;
+  border: 1px solid var(--border-gray);
+  border-radius: 15px;
+  padding: 0 16px;
+  margin-top: 16px;
+}
 .custom-placeholder {
   position: absolute;
   left: 16px;
   color: #9e9e9e; /* Matches your "Amount" and "Paid to" placeholder color */
   pointer-events: none;
   display: none; /* Hidden by default on desktop where mm/dd/yyyy already shows */
-}
-/* Show custom placeholder on iOS/mobile when input is empty (:invalid) */
-@supports (-webkit-touch-callout: none) {
-  .input-wrapper input:invalid ~ .custom-placeholder {
-    display: block;
-  }
 }
 #save-income {
   margin: 16px 0;

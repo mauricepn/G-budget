@@ -36,7 +36,7 @@
         <input type="text" class="transaction-input" id="expense-source" placeholder="Paid to" required />
         <div class="date-time">
           <div class="input-wrapper">
-            <input type="date" class="transaction-input" id="expense-date" required />
+            <input type="date" class="transaction-input" id="expense-date" min="1900-01-01" max="2099-12-31" required />
             <img src="./static/icons/calendar.svg" alt="" class="calendar-icon" />
             <span class="custom-placeholder">Date</span>
           </div>
