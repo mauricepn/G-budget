@@ -35,8 +35,17 @@
         <input type="number" class="transaction-input" id="expense-amount" placeholder="Amount" required />
         <input type="text" class="transaction-input" id="expense-source" placeholder="Paid to" required />
         <div class="date-time">
-          <input type="date" class="transaction-input" id="expense-date" required />
-          <input type="time" class="transaction-input" id="expense-time" required />
+          <div class="input-wrapper">
+            <input type="date" class="transaction-input" id="expense-date" required />
+            <img src="./static/icons/calendar.svg" alt="" class="calendar-icon" />
+          </div>
+
+          <div class="input-wrapper">
+            <input type="time" class="transaction-input" id="expense-time" placeholder="00:00" required />
+            <img src="./static/icons/clock.svg" alt="" class="clock-icon" />
+          </div>
+          <!-- <input type="date" class="transaction-input" id="expense-date" required />
+          <input type="time" class="transaction-input" id="expense-time" required /> -->
         </div>
 
         <button type="submit" class="btn login-btn primary-btn" id="save-expense">
